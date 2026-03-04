@@ -1,0 +1,162 @@
+html 
+    head
+        title Conform • Dashboard
+        link(rel="stylesheet", href="/public/styles/dashboard.css")
+        link(rel="stylesheet", href="/public/styles/custom.css")
+        meta(name='viewport', content='width=device-width, initial-scale=1')
+        link(rel='apple-touch-icon', sizes='180x180', href='/content/icons/favicons/apple-touch-icon.png')
+        link(rel='icon', type='image/png', sizes='32x32', href='/content/icons/favicons/favicon-32x32.png')
+        link(rel='icon', type='image/png', sizes='16x16', href='/content/icons/favicons/favicon-16x16.png')
+        link(rel='manifest', href='/content/icons/favicons/site.webmanifest')
+        link(rel='mask-icon', href='/content/icons/favicons/safari-pinned-tab.svg', color='#5bbad5')
+        meta(name='msapplication-TileColor', content='#da532c')
+        meta(name='theme-color', content='#ffffff')
+    body 
+        script(src="https://cdn.jsdelivr.net/npm/axios@latest/dist/axios.min.js")
+        script.
+            const renderConnections = !{JSON.stringify(connections)};
+            const user = !{JSON.stringify(user)};
+        div.container
+            div.modal-container
+                div.modal
+                    h2 Changes saved
+            div.top-panel-container
+                h1#current-view.security-header Security
+                h1#current-view.profile-header.active.view Profile
+                    span 
+                        a(href=`https://conformuf.com/profiles/${user.user_id}`, target="_blank", style="font-size:1rem;") (Visit profile)
+                h1#current-view.connections-header Connections
+                img#open-panel(src='../content/icons/menu.png')
+                div.top-panel
+                    h3.panel-title
+                        a(onclick="switchPage('security')") Security
+                    h3.panel-title
+                        a(onclick="switchPage('profile')") Profile
+                    h3.panel-title
+                        a(onclick="switchPage('connections')") Connections
+                    button.custom.button#sign-out-button.top(onclick="signOut()")
+                        img#side-icon(src='../content/icons/logout.png')
+                        | Sign out
+                    label#signed-in-as= `Signed in as: ${user.email}`
+            div.side-panel
+                a(href="https://conformuf.com")
+                    img.panel-banner(src="../content/icons/conform-banner.png")
+                h3.panel-title
+                    img#side-icon(src="../content/icons/lock.png")
+                    a(onclick="switchPage('security')") Security
+                label
+                    a(onclick="switchPage('security')") Password
+                label
+                    a(onclick="switchPage('security')") Email
+                h3.panel-title
+                    img#side-icon(src="../content/icons/user.png")
+                    a(onclick="switchPage('profile')") Profile
+                label
+                    a(onclick="switchPage('profile')") Info
+                label
+                    a(onclick="switchPage('profile')") Contact
+                label
+                    a(onclick="switchPage('profile')") Profile picture
+                h3.panel-title
+                    img#side-icon(src="../content/icons/link.png")
+                    a(onclick="switchPage('connections')") Connections
+                label
+                    a(onclick="switchPage('connections')") Create
+                label
+                    a(onclick="switchPage('connections')") List
+                button.custom.button#sign-out-button(onclick="signOut()")
+                    img#side-icon(src='../content/icons/logout.png')
+                    | Sign out
+            div.main-panel
+                label#signed-in-as= user.email
+                div#security
+                    h1 Security
+                    div.security-panel
+                        div.section
+                            h2 Change password
+                            div.placeholder-div(for="current-password")
+                                input.custom.input.c-placeholder#current-password(placeholder="Current password", type="password")
+                                span.custom.placeholder Current password
+                            div.placeholder-div(for="current-password")
+                                input.custom.input.c-placeholder#new-password(placeholder="New password", type="password")
+                                span.custom.placeholder New password
+                            div.placeholder-div(for="confirm-password")
+                                input.custom.input.c-placeholder#confirm-password(placeholder="Confirm password", type="password")
+                                span.custom.placeholder Confirm password
+                            button.custom.button(onclick="setPassword()") Change password
+                            label#message.security.password
+                        div.section
+                            h2 Change email
+                            div.placeholder-div(for="new-email")
+                                input.custom.input.c-placeholder#new-email(placeholder="New email")
+                                span.custom.placeholder New email
+                            div.placeholder-div(for="password-email")
+                                input.custom.input.c-placeholder#password-email(placeholder="Password", type="password")
+                                span.custom.placeholder Password
+                            button.custom.button(onclick="setEmail()") Change email
+                            label#message.security.email
+                div#profile.active
+                    h1 Profile
+                        span 
+                            a(href=`https://conformuf.com/profiles/${user.user_id}`, target="_blank", style="font-size:1rem;") (Visit profile)
+                    div.profile-panel
+                        div.section#info
+                            h2 Info
+                            div.placeholder-div(for="name")
+                                input.custom.input.c-placeholder#name(placeholder="Name", autocomplete="off", value=user.name)
+                                span.custom.placeholder Name
+                            div.placeholder-div(for="company")
+                                input.custom.input.c-placeholder#company(placeholder="Company", autocomplete="off", value=user.company_name)
+                                span.custom.placeholder Company
+                            div.placeholder-div(for="title")
+                                input.custom.input.c-placeholder#title(placeholder="Title", autocomplete="off", value=user.company_title)
+                                span.custom.placeholder Title
+                            div.placeholder-div(for="country")
+                                input.custom.input.c-placeholder#country(placeholder="Country", autocomplete="off", value=user.country)
+                                span.custom.placeholder Country
+                            div.placeholder-div(for="city")
+                                input.custom.input.c-placeholder#city(placeholder="City", autocomplete="off", value=user.city)
+                                span.custom.placeholder City
+                            div.placeholder-div(for="about")
+                                textarea.custom.textarea.c-placeholder#about(placeholder="About", autocomplete="off")= user.about
+                                span.custom.placeholder About
+                        div.profile-right
+                            div.section#contact
+                                h2 Contact
+                                div.placeholder-div(for="email")
+                                    input.custom.input.c-placeholder#email(placeholder="Email", autocomplete="off", value=user.public_email)
+                                    span.custom.placeholder Email
+                                div.placeholder-div(for="phone")
+                                    input.custom.input.c-placeholder#phone(placeholder="Phone Number", autocomplete="off", value=user.public_phone)
+                                    span.custom.placeholder Phone Number
+                            div.section#picture
+                                h2 Profile picture
+                                div
+                                    img#profile-picture(src=`../content/images/${user.user_id}.png`)
+                                    label.custom.file
+                                        input#image(type="file", name="image", accept="image/*" onchange="displayImage(this)")
+                                        | Select profile picture
+                        button.custom.button#profile-save(onclick="saveProfile()") Save
+                        label#message.profile
+                div#connections
+                    h1 Connections
+                    div.connections-panel
+                        div.section.new-connection
+                            h2 New connection
+                            div.placeholder-div(for="name-wesite")
+                                input.custom.input.c-placeholder#name-website(placeholder="Website", autocomplete="off")
+                                span.custom.placeholder Website
+                            div.placeholder-div(for="url")
+                                input.custom.input.c-placeholder#url-website(placeholder="URL", autocomplete="off")
+                                span.custom.placeholder URL
+                            button.custom.button(onclick="createConnection()") Create
+                        div.section.manage
+                            h2 List
+                            div.connections-list
+                                each connection in connections
+                                    input(class=`custom input connection ${connection.connection_id} name` value=connection.name)
+                                    input(class=`custom input connection ${connection.connection_id} url` value=connection.url)
+                                    button(class=`custom button connection ${connection.connection_id}` onclick=`removeConnection(${connection.connection_id})`) Remove
+                            button.custom.button#connections-save(onclick="updateConnections('connections')") Update
+                            label#message.connections
+    script(src="/public/javascript/dashboard.js")

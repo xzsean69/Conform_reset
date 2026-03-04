@@ -1,0 +1,367 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap');
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    height: auto;
+    background-color: #141414;
+    margin: 0;
+}
+
+.footer-note {
+    text-align: center;
+}
+
+.footer-note a {
+    color: white;
+    font-size: 12px;
+}
+
+@media only screen and (min-width: 100px) {
+    .container-wrapper {
+        display: flex;
+        justify-content: center;
+        width: 99vw;
+    }
+
+    .container {
+        width: 500px;
+        margin-top: -20px;
+    }
+
+    .name {
+        font-size: 25px;
+        font-weight: 700;
+        color: #1b1b1b;
+        margin-top: 60px;
+    }
+
+    .section {
+        font-size: 15px;
+        font-weight: 600;
+        color: #1b1b1b;
+    }
+
+    .contact h3 {
+        font-size: 13px;
+    }
+
+    .info {
+        font-size: 10px;
+        font-weight: 300;
+        color: #242424;
+    }
+
+    a {
+        font-size: 10px;
+        text-decoration: none;
+        font-weight: 500;
+        color: #242424;
+        width: min-content;
+        padding: 0.5rem 0rem;
+    }
+
+    .profile-picture {
+        width: 120px;
+        height: 120px;
+        border-style: solid;
+        border-color: #f2f2f2;
+        border-width: 1vmin;
+        border-radius: 50%;
+        position: absolute;
+        top: 1rem;
+        box-shadow: #878787 0rem 0rem 2rem;
+        margin-left: 10px;
+    }
+
+    .edit-img {
+        position: absolute;
+        top: 13rem;
+        left: 12rem;
+        font-size: 5rem;
+        color: white;
+        font-weight: 700;
+        text-shadow: #000000 0 0 1rem;
+    }
+
+    .card {
+        background-color: #f7f7f7;
+        padding: 1rem 1.5rem;
+        margin-top: 100px;
+        border-radius: 5px;
+        box-shadow: #878787 0rem 0rem 1rem;
+    }
+
+    .contact {
+        display: grid;
+        background-color: #f9f9f9;
+        border-radius: 20px;
+        grid-template-columns: 1fr 1fr;
+        gap: 1vmin;
+    }
+
+    .contact p {
+        background-color: rgb(239, 237, 237);
+        border-radius: 10px;
+        padding: 1vmin;
+        margin: 0;
+    }
+
+    .add {
+        display: none;
+    }
+
+    .add a {
+        display: block;
+        background-color: #000000;
+        color: white;
+        font-size: 20px;
+        font-weight: 700;
+        padding: 2.5rem 2rem;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        border: none;
+        width: 100%;
+    }
+
+    .add h3 {
+        color: white;
+        font-size: 20px;
+        font-weight: 700;
+        width: 100%;
+    }
+
+    .add:hover {
+        cursor: pointer;
+        background-color: #141414;
+    }
+
+    .connections {
+        display: grid;
+        grid-template-columns: 0.1fr 0.9fr;
+        align-items: center;
+        row-gap: 5px;
+    }
+
+    .logo {
+        width: 30px;
+        height: auto;
+        margin-left: 2px;
+    }
+
+    .add-topright {
+        display: none;
+    }
+
+    .add-under {
+        margin-bottom: 2rem;
+        background-color: #000000;
+        color: white;
+        padding: 1rem 1rem;
+        border-radius: 25px;
+    }
+
+    footer a {
+        left: 0;
+        bottom: 0;
+        color: white;
+    }
+
+    .add-topright {
+        display: inline-block;
+        position: absolute;
+        background-color: #000000;
+        color: white;
+        padding: 1rem 1rem;
+        border-radius: 20px;
+        width: 9rem;
+        box-shadow: #242424 0 0 1rem;
+        text-align: center;
+        margin-left: 17rem;
+        margin-top: -3.5rem;
+    }
+}
+
+@media only screen and (min-device-width: 250px) and (max-device-height: 950px) and (orientation: portrait) {
+    .container-wrapper {
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 0;
+    }
+
+    .name {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1b1b1b;
+        margin-top: 2rem;
+    }
+
+    .section {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #1b1b1b;
+    }
+
+    .contact h3 {
+        font-size: 1.1rem;
+    }
+
+    .info {
+        font-size: 3.5vmin;
+        font-weight: 300;
+        color: #242424;
+        margin-left: 0.5rem;
+    }
+
+    a {
+        font-size: 4vmin;
+        text-decoration: none;
+        font-weight: 500;
+        color: #242424;
+        width: min-content;
+        padding: 0.5rem 0.5rem;
+    }
+
+    .profile-picture {
+        width: 40vmin;
+        height: 40vmin;
+        border-style: solid;
+        border-color: #f2f2f2;
+        border-width: 1vmin;
+        border-radius: 50%;
+        position: absolute;
+        top: 2rem;
+        left: 1rem;
+        box-shadow: #878787 0rem 0rem 1rem;
+    }
+
+    .edit-img {
+        position: absolute;
+        top: 13rem;
+        left: 12rem;
+        font-size: 5rem;
+        color: white;
+        font-weight: 700;
+        text-shadow: #000000 0 0 1rem;
+    }
+
+    .card {
+        background-color: #f7f7f7;
+        padding: 0 0.5rem;
+        padding-top: 4rem;
+        padding-bottom: 5rem;
+        margin-top: 15vh;
+        border-radius: 5px;
+        box-shadow: #878787 0rem 0rem 1rem;
+        width: 94vw;
+    }
+
+    .contact {
+        display: grid;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        grid-template-columns: 1fr 1fr;
+        gap: 1vmin;
+    }
+
+    .contact p {
+        background-color: rgb(239, 237, 237);
+        border-radius: 5px;
+        padding: 1.5vmin;
+    }
+
+    .add {
+        display: none;
+    }
+
+    .add a {
+        display: block;
+        background-color: #000000;
+        color: white;
+        font-size: 3.3rem;
+        font-weight: 700;
+        padding: 2.5rem 2rem;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        border: none;
+        width: 100%;
+    }
+
+    .add h3 {
+        color: white;
+        font-size: 3.3rem;
+        font-weight: 700;
+        width: 100%;
+    }
+
+    .add:hover {
+        cursor: pointer;
+        background-color: #141414;
+    }
+
+    .connections {
+        display: grid;
+        grid-template-columns: 0.1fr 0.9fr;
+        align-items: center;
+        row-gap: 1rem;
+        column-gap: 0.5rem;
+    }
+
+    .logo {
+        width: 3rem;
+        height: auto;
+        margin-left: 1rem;
+    }
+
+    .add-topright {
+        display: inline-block;
+        position: absolute;
+        background-color: #000000;
+        color: white;
+        padding: 0.9em 0.9em;
+        border-radius: 20px;
+        top: 11em;
+        right: 1rem;
+        width: 9rem;
+        box-shadow: #242424 0 0 1rem;
+        text-align: center;
+    }
+
+    button.add-topright {
+        border: none;
+        position: absolute;
+        background-color: #000000;
+        color: white;
+        padding: 1rem 1rem;
+        border-radius: 25px;
+        top: 23rem;
+        right: 2rem;
+        width: 21rem;
+        box-shadow: #242424 0 0 1rem;
+        text-align: center;
+        font-size: 4vmin;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 0.5rem;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .add-under {
+        margin-bottom: 2rem;
+        background-color: #000000;
+        color: white;
+        padding: 1rem 1rem;
+        border-radius: 25px;
+    }
+
+    footer a {
+        left: 0;
+        bottom: 0;
+        color: white;
+    }
+}

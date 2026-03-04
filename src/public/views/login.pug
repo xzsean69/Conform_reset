@@ -1,0 +1,33 @@
+html 
+    head
+        title Conform • Login
+        link(rel="stylesheet", href="/public/styles/login.css")
+        link(rel="stylesheet", href="/public/styles/custom.css")
+        meta(name='viewport', content='width=device-width, initial-scale=1')
+        link(rel='apple-touch-icon', sizes='180x180', href='/content/icons/favicons/apple-touch-icon.png')
+        link(rel='icon', type='image/png', sizes='32x32', href='/content/icons/favicons/favicon-32x32.png')
+        link(rel='icon', type='image/png', sizes='16x16', href='/content/icons/favicons/favicon-16x16.png')
+        link(rel='manifest', href='/content/icons/favicons/site.webmanifest')
+        link(rel='mask-icon', href='/content/icons/favicons/safari-pinned-tab.svg', color='#5bbad5')
+        meta(name='msapplication-TileColor', content='#da532c')
+        meta(name='theme-color', content='#ffffff')
+    body 
+        script(src="https://cdn.jsdelivr.net/npm/axios@latest/dist/axios.min.js")
+        div.container
+            div.login-container
+                a(href="https://conformuf.com")
+                    img.banner(src="../content/icons/conform-transparent2.png")
+                h1 Sign in
+                div.placeholder-div(for="email")
+                    input.custom.input.c-placeholder#email(placeholder="Email", autocomplete="off")
+                    span.custom.placeholder Email
+                div.placeholder-div(for="password")
+                    input.custom.input.c-placeholder#password(placeholder="Password", type="password")
+                    span.custom.placeholder Password
+                    img#show-password(src="../content/icons/show.png")
+                div(for="remember")
+                    input.custom.checkbox#remember(type="checkbox", autocomplete="off")
+                    span Keep me signed in for 30 days
+                button.custom.button(onclick="login()") Sign in
+                label#error-message(style="display:none;")
+    script(src="/public/javascript/login.js")

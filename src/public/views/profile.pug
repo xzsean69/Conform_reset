@@ -1,0 +1,48 @@
+doctype html
+html 
+    head
+        title= `${user.name || "Profile not activated"} - Conform`
+        link(rel="stylesheet", href="/public/styles/profile.css")
+        meta(name="viewport", content="width=device-width, initial-scale=1")
+        link(rel='apple-touch-icon', sizes='180x180', href='/content/icons/favicons/apple-touch-icon.png')
+        link(rel='icon', type='image/png', sizes='32x32', href='/content/icons/favicons/favicon-32x32.png')
+        link(rel='icon', type='image/png', sizes='16x16', href='/content/icons/favicons/favicon-16x16.png')
+        link(rel='manifest', href='/content/icons/favicons/site.webmanifest')
+        link(rel='mask-icon', href='/content/icons/favicons/safari-pinned-tab.svg', color='#5bbad5')
+        meta(name='msapplication-TileColor', content='#da532c')
+        meta(name='theme-color', content='#ffffff')
+    body 
+        script(src="https://cdn.jsdelivr.net/npm/axios@latest/dist/axios.min.js")
+        .container-wrapper
+            .container
+                img.profile-picture(src=`/content/images/${user.user_id}.png` alt='Profile Picture')
+                div.card
+                    h1.name= user.name
+                    a.add-topright(href=`/content/vcards/${user.user_id}.vcf`) Add to Contacts
+                    if user.company_title && user.company_name
+                        p.info= `${user.company_title} at ${user.company_name}`
+                    if user.city && !user.country
+                        p.info= user.city
+                    if user.country && !user.city
+                        p.info= user.country
+                    if user.city && user.country 
+                        p.info= `${user.city}, ${user.country}`
+                    div.contact
+                        if user.public_email
+                            h3 Email
+                                p.info= user.public_email
+                        if user.public_phone
+                            h3 Phone
+                                p.info= user.public_phone
+                    if user.about
+                        h2.section About
+                        p.info!= user.about.replace(/\n/g, '<br>')
+                    if connections.length > 0
+                        h2.section Connections
+                        div.connections
+                            each connection in connections
+                                img.logo(src=connection.logoPath alt=`${connection.name} icon`)
+                                a(href=connection.url target="_blank")= connection.name
+
+                p.footer-note
+                    a(href="https://store.conformuf.com/shop/product/conform---standard?tm=natbutik" target="_blank") Design your own business card

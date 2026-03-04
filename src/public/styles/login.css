@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;500;600&display=swap');
+
+body {
+    font-family: 'Overpass', sans-serif;
+	background-color: #DFDFDF;
+    color: black;
+    height: auto;
+    margin: 0;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    margin-top: 10rem;
+}
+
+.login-container {
+    display: grid;
+    background-color: #EEEEEE;
+    box-shadow: #C7C7C7 0 0 1rem;
+    padding: 1rem;
+    gap: 1rem;
+    min-width: 20rem;
+    border-radius: 15px;
+}
+
+.login-container h1 {
+    color: #5448C8;
+    margin: 1rem 0;
+}
+
+#show-password {
+    position: absolute;
+    height: 1.5rem;
+    right: 0;
+    margin: 0.9rem;
+    opacity: 70%;
+    cursor: pointer;
+}
+
+.banner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 1rem;
+    height: 6rem;
+    max-height: 100px;
+}

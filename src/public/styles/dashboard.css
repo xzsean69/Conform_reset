@@ -1,0 +1,353 @@
+@import url('https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;500;600&display=swap');
+
+body {
+    font-family: 'Overpass', sans-serif;
+	background-color: #DFDFDF;
+    color: black;
+    height: auto;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+.modal-container {
+    position: fixed;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+}
+
+.modal-container.active {
+    display: flex;
+}
+
+.modal {
+    background-color: #EEEEEE;
+    padding: 1rem 3rem;
+    border-radius: 15px;
+    box-shadow: #5448C8 0 0 1rem;
+}
+
+.top-panel-container {
+    display: none;
+}
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    padding-bottom: 0;
+    width: auto;
+	background-color: #16001A;
+    color: #DFDFDF;
+    max-width: 20%;
+}
+
+.panel-banner {
+    width: 20rem;
+    min-width: 100px;
+    max-width: 20vw;
+}
+
+.side-panel h3 {
+    margin: 0;
+    cursor: pointer;
+}
+
+.side-panel label {
+    cursor: pointer;
+    padding-left: 1.5rem;
+}
+
+.panel-title {
+    color: #5448C8;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+#side-icon {
+    height: 1rem;
+    width: auto;
+}
+
+.coming-soon {
+    background-color: #5448C8;
+    margin-left: 0.7rem;
+    padding: 0.3rem;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+#sign-out-button {
+    display: grid;
+    cursor: pointer;
+    border: none;
+    background-color: #DC2E2E;
+    color: #DFDFDF;
+    font-family: 'Overpass', sans-serif;
+    font-weight: 500;
+    border-radius: 10px;
+    justify-content: center;
+    align-items: center;
+    grid-template-columns: 0fr 1fr;
+    max-width: 100px;
+    margin-left: 1.5rem;
+}
+
+#sign-out-button:hover {
+    box-shadow: #DC2E2E 0 0 0.5rem;
+}
+
+#sign-out-button::before {
+    background-color: #C41508;
+}
+
+#signed-in-as {
+    position: relative;
+    font-weight: 500;
+    margin-left: auto;
+}
+
+.main-panel {
+    display: grid;
+    width: 100vw;
+    max-width: 1500px;
+    padding: 0.5rem 1rem;
+    padding-bottom: 0;
+    grid-template-rows: 0fr 1fr;
+    overflow-y: auto;
+    max-height: 99vh;
+}
+
+.main-panel h1 {
+    color: #4638BC;
+}
+
+.main-panel h2 {
+    color: #5448C8;
+}
+
+.section {
+    display: grid;
+    gap: 1rem;
+    height: fit-content;
+    background-color: #EEEEEE;
+    border-radius: 10px;
+    padding: 1rem;
+    min-width: min-content;
+}
+
+#security {
+    display: none;
+    flex-direction: column;
+}
+
+#security.active {
+    display: flex;
+}
+
+.security-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+#profile {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+}
+
+.profile-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+#profile.active {
+    display: flex;
+}
+
+#profile .textarea {
+    width: 100%;
+}
+
+.profile-right {
+    display: grid;
+    gap: 1rem;
+}
+
+#picture {
+    display: grid;
+    grid-template-rows: 0fr 1fr;
+}
+
+#picture > :nth-child(2) {
+    display: flex;
+    gap: 1rem;
+    align-items: end;
+}
+
+#profile-picture {
+    width: 128px;
+    height: auto;
+    border: #4638BC solid 0.2rem;
+}
+
+#profile-save {
+    grid-column: 1 / span 2;
+    width: 50%;
+    margin: 0 auto;
+}
+
+#connections {
+    display: none;
+    flex-direction: column;
+}
+
+#connections.active {
+    display: flex;
+}
+
+.connections-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.connections-panel .section.manage {
+    display: grid;
+    gap: 1rem;
+}
+
+.connections-list {
+    display: grid;
+    grid-template-columns: 20% 60% 1fr;
+    gap: 0.5rem;
+}
+
+#connections-save {
+    width: 50%;
+    margin: 0 auto;
+}
+
+@media only screen and (max-width: 1300px) {
+    .security-panel, .profile-panel, .connections-panel {
+        grid-template-columns: 1fr;
+    }
+
+    #profile-save {
+        grid-column: 1;
+    }
+}
+
+@media only screen and (max-width: 800px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    #signed-in-as {
+        display: none;
+    }
+
+    #current-view {
+        position: absolute;
+        color: #4638BC;
+        margin-left: 1rem;
+        display: none;
+        z-index: 3;
+    }
+
+    #current-view.active {
+        display: inline;
+    }
+
+    .top-panel #signed-in-as {
+        display: inline;
+        margin-right: auto;
+        padding: 1rem;
+    }
+
+    .top-panel-container {
+        background-color: #DFDFDF;
+        display: flex;
+        position: fixed;
+        flex-direction: column;
+        z-index: 2;
+        width: 100%;
+    }
+
+    .top-panel-container.scrolled {
+        min-height: 5rem;
+        box-shadow: #16001A 0 0 0.4rem;
+    }
+
+    .top-panel {
+        display: none;
+        flex-direction: column;
+        background-color: #16001A;
+        align-items: center;
+        color: #DFDFDF;
+    }
+
+    .top-panel.active {
+        display: flex;
+    }
+
+    #sign-out-button.top {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        margin: 1rem;
+        padding: 0.6rem;
+    }
+
+    #open-panel {
+        position: absolute;
+        width: 3rem;
+        padding: 1rem;
+        right: 0;
+        font-weight: 600;
+        cursor: pointer;
+        margin-left: auto;
+    }
+
+    .main-panel {
+        width: auto;
+        height: 100vh;
+        overflow: visible;
+        margin-top: 5rem;
+    }
+
+    #security h1,
+    #profile h1,
+    #connections h1 {
+        display: none;
+    }
+
+    #signed-in-as {
+        margin-left: 0;
+    }
+
+    .connections-list {
+        grid-template-columns: 1fr;
+    }
+
+    .side-panel {
+        display: none;
+    }
+}
